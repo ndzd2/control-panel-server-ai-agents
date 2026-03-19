@@ -1,0 +1,24 @@
+{
+  "name": "panel-sterowania-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 2903",
+    "build": "next build",
+    "start": "next start -p 2903"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.6.3",
+    "dockerode": "^4.0.2",
+    "systeminformation": "^5.23.5"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.4",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.39"
+  }
+}

@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  panel-sterowania:
+    build: .
+    container_name: panel-sterowania
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2903:2903"
+    volumes:
+      - ${BOTS_PATH}:/bots
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - ADMIN_USER=${ADMIN_USER}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+      - BOTS_PATH=/bots
+      - NODE_ENV=production

@@ -1,0 +1,452 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #F5F5F5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DC143C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B0000;
+}
+
+/* Selection highlight */
+::selection {
+  background: rgba(220, 20, 60, 0.4);
+  color: #F5F5F5;
+}
+
+/* Glow text utility */
+.glow-text {
+  text-shadow:
+    0 0 10px rgba(220, 20, 60, 0.8),
+    0 0 20px rgba(220, 20, 60, 0.5),
+    0 0 40px rgba(220, 20, 60, 0.3);
+}
+
+.glow-text-subtle {
+  text-shadow:
+    0 0 6px rgba(220, 20, 60, 0.5),
+    0 0 12px rgba(220, 20, 60, 0.3);
+}
+
+/* Scanline keyframe */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Pulse red keyframe */
+@keyframes pulse-red {
+
+  0%,
+  100% {
+    box-shadow: 0 0 4px 1px rgba(220, 20, 60, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 12px 4px rgba(220, 20, 60, 0.8);
+  }
+}
+
+/* Slide in keyframe */
+@keyframes slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flicker keyframe */
+@keyframes flicker {
+
+  0%,
+  95%,
+  100% {
+    opacity: 1;
+  }
+
+  96% {
+    opacity: 0.6;
+  }
+
+  97% {
+    opacity: 1;
+  }
+
+  98% {
+    opacity: 0.4;
+  }
+
+  99% {
+    opacity: 1;
+  }
+}
+
+/* Dot pulse */
+@keyframes dot-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+/* Toast slide in */
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Fade in up */
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bar fill */
+@keyframes bar-fill {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: var(--bar-width, 50%);
+  }
+}
+
+/* Scanline overlay for login page */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.scanline-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to bottom,
+      transparent,
+      rgba(220, 20, 60, 0.08),
+      transparent);
+  animation: scanline 8s linear infinite;
+}
+
+/* Static scanlines background pattern */
+.scanlines-bg {
+  background-image: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 4px);
+}
+
+/* Crimson input focus */
+.input-crimson {
+  background: #0a0a0a;
+  border: 1px solid #2d0a0a;
+  color: #F5F5F5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-crimson:focus {
+  outline: none;
+  border-color: #DC143C;
+  box-shadow: 0 0 0 2px rgba(220, 20, 60, 0.2), 0 0 8px rgba(220, 20, 60, 0.3);
+}
+
+.input-crimson::placeholder {
+  color: #444;
+}
+
+/* Card glow on hover */
+.card-hover {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  border-color: #6b0f0f;
+  box-shadow: 0 0 15px rgba(220, 20, 60, 0.15), 0 0 30px rgba(220, 20, 60, 0.05);
+}
+
+/* Button crimson */
+.btn-crimson {
+  background: #DC143C;
+  color: #fff;
+  border: 1px solid #DC143C;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.btn-crimson:hover {
+  background: #8B0000;
+  box-shadow: 0 0 15px rgba(220, 20, 60, 0.5), 0 0 30px rgba(220, 20, 60, 0.2);
+}
+
+.btn-crimson:active {
+  transform: scale(0.98);
+}
+
+/* Toggle switch styles */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #2d0a0a;
+  border-radius: 24px;
+  transition: 0.3s;
+  border: 1px solid #6b0f0f;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: '';
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #888;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked+.toggle-slider {
+  background-color: rgba(220, 20, 60, 0.3);
+  border-color: #DC143C;
+}
+
+input:checked+.toggle-slider:before {
+  transform: translateX(20px);
+  background-color: #DC143C;
+  box-shadow: 0 0 6px rgba(220, 20, 60, 0.8);
+}
+
+/* Terminal / log box */
+.terminal-box {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  background: #050505;
+  color: #ccc;
+}
+
+/* Animated bar */
+.animated-bar {
+  animation: bar-fill 0.8s ease-out forwards;
+}
+
+/* Page slide in wrapper */
+.page-enter {
+  animation: slide-in 0.4s ease-out both;
+}
+
+/* Mobile responsive utilities */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+
+  /* Adjust scrollbar for mobile */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+  }
+
+  /* Increase touch targets for mobile */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better touch spacing */
+  input,
+  textarea,
+  select {
+    min-height: 44px;
+  }
+
+  /* Larger padding on mobile */
+  .card-hover {
+    padding: 16px !important;
+  }
+
+  /* Improve modal on mobile */
+  [role="dialog"],
+  .modal {
+    margin: 8px !important;
+  }
+
+  /* Better readable text on mobile */
+  h1 {
+    font-size: 18px !important;
+  }
+
+  h2 {
+    font-size: 16px !important;
+  }
+
+  h3 {
+    font-size: 14px !important;
+  }
+
+  /* Reduce gaps on mobile */
+  [style*="gap:"] {
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Adjust main content padding */
+  main {
+    padding: 16px !important;
+  }
+
+  /* Stack grids vertically */
+  [style*="gridTemplateColumns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Better card spacing */
+  .card-hover {
+    margin-bottom: 12px;
+  }
+
+  /* Adjust font sizes for tablets */
+  body {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1024px) {
+
+  /* Responsive grid for larger screens but not desktop */
+  [data-stat-grid] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  [data-main-grid] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Ensure proper touch interaction */
+@media (hover: none) and (pointer: coarse) {
+
+  button:active,
+  a:active,
+  [role="button"]:active {
+    background-color: rgba(220, 20, 60, 0.15) !important;
+    transform: scale(0.98);
+  }
+
+  /* Disable hover effects on touch devices */
+  .card-hover:hover {
+    border-color: #2d0a0a !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Portrait mode optimizations */
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+
+  /* Extra small padding */
+  main {
+    padding: 12px !important;
+  }
+
+  [style*="padding"] {
+    padding: 12px 12px !important;
+  }
+
+  /* Single column everything */
+  div[style*="gridTemplateColumns"],
+  div[style*="display: grid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Reduce animation delays on mobile for faster feel */
+  [style*="animation"] {
+    animation-duration: 0.2s !important;
+  }
+}
